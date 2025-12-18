@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* DI SINI KITA DEFINISIKAN TEMA (Theme Configuration)
+  Dalam Tailwind v4, variabel di dalam @theme otomatis menjadi class utility.
+  Contoh: --color-platinum menjadi bg-platinum, text-platinum, dll.
+*/
+@theme {
+  --color-platinum: #e2e8f0;
+  --color-midnight: #0f172a;
+  --color-cyan: #00a3ff;
+  --color-gold: #ffd700;
+  --color-orange: #ff6600;
+
+  /* Setting Font Default (Optional, mengikuti Inter dari Next.js) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* CUSTOM UTILITIES
+  Untuk komponen yang dipakai berulang (Card, Button)
+*/
+@layer utilities {
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm rounded-xl;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .card-solid {
+    @apply bg-white shadow-md rounded-xl border border-slate-200;
+  }
+
+  .btn-primary {
+    @apply bg-cyan text-white px-6 py-2 rounded-full font-medium hover:bg-cyan/90 transition-all shadow-lg shadow-cyan/30 cursor-pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* BASE STYLES
+  Setting default untuk body
+*/
+@layer base {
+  body {
+    @apply bg-platinum text-midnight antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+  }
 }
